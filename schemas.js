@@ -71,34 +71,34 @@ export const GitLabMergeRequestSchema = z.object({
 
 // Tool input schemas
 export const CreateOrUpdateFileSchema = z.object({
-  project_id: z.string(),
-  file_path: z.string(),
-  content: z.string(),
-  commit_message: z.string(),
-  branch: z.string(),
-  previous_path: z.string().optional(),
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  file_path: z.string().describe("Full path to the file"),
+  content: z.string().describe("The file content"),
+  commit_message: z.string().describe("Commit message"),
+  branch: z.string().describe("Name of the branch"),
+  previous_path: z.string().optional().describe("Previous path if renaming"),
 });
 
 // FIXED: Corrected SearchRepositoriesSchema to match what searchProjects expects 
 export const SearchRepositoriesSchema = z.object({
-  search: z.string(),
-  page: z.number().optional().default(1),
-  per_page: z.number().optional().default(20),
+  search: z.string().describe("Search query for project names"),
+  page: z.number().optional().default(1).describe("Page number"),
+  per_page: z.number().optional().default(20).describe("Results per page"),
 });
 
 export const CreateRepositoryOptionsSchema = z.object({
-  name: z.string(),
-  description: z.string().optional(),
-  visibility: z.enum(['private', 'internal', 'public']).optional(),
-  initialize_with_readme: z.boolean().optional(),
+  name: z.string().describe("Name of the new repository"),
+  description: z.string().optional().describe("Repository description"),
+  visibility: z.enum(['private', 'internal', 'public']).optional().describe("Visibility level"),
+  initialize_with_readme: z.boolean().optional().describe("Initialize with README.md"),
 });
 
 export const CreateRepositorySchema = CreateRepositoryOptionsSchema;
 
 export const GetFileContentsSchema = z.object({
-  project_id: z.string(),
-  file_path: z.string(),
-  ref: z.string().optional(),
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  file_path: z.string().describe("Full path to the file"),
+  ref: z.string().optional().describe("Branch name, tag, or commit SHA"),
 });
 
 export const FileOperationSchema = z.object({
@@ -107,43 +107,56 @@ export const FileOperationSchema = z.object({
 });
 
 export const PushFilesSchema = z.object({
-  project_id: z.string(),
-  branch: z.string(),
-  commit_message: z.string(),
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  branch: z.string().describe("Name of the branch"),
+  commit_message: z.string().describe("Commit message"),
   files: z.array(z.object({
-    file_path: z.string(),
-    content: z.string(),
-  })),
+    file_path: z.string().describe("Full path to the file"),
+    content: z.string().describe("File content"),
+  })).describe("Array of files to push"),
 });
 
 export const CreateIssueOptionsSchema = z.object({
-  title: z.string(),
-  description: z.string().optional(),
-  assignee_ids: z.array(z.number()).optional(),
-  milestone_id: z.number().optional(),
-  labels: z.array(z.string()).optional(),
+  title: z.string().describe("Title of the issue"),
+  description: z.string().optional().describe("Description of the issue (supports Markdown)"),
+  assignee_ids: z.array(z.number()).optional().describe("Array of user IDs to assign"),
+  milestone_id: z.number().optional().describe("ID of the milestone"),
+  labels: z.array(z.string()).optional().describe("Array of label names"),
 });
 
+// FIXED: Using merge instead of and for better JSON Schema generation
 export const CreateIssueSchema = z.object({
-  project_id: z.string(),
-}).and(CreateIssueOptionsSchema);
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  title: z.string().describe("Title of the issue"),
+  description: z.string().optional().describe("Description of the issue (supports Markdown)"),
+  assignee_ids: z.array(z.number()).optional().describe("Array of user IDs to assign"),
+  milestone_id: z.number().optional().describe("ID of the milestone"),
+  labels: z.array(z.string()).optional().describe("Array of label names"),
+});
 
 export const CreateMergeRequestOptionsSchema = z.object({
-  title: z.string(),
-  description: z.string().optional(),
-  source_branch: z.string(),
-  target_branch: z.string(),
-  draft: z.boolean().optional(),
-  allow_collaboration: z.boolean().optional(),
+  title: z.string().describe("Title of the merge request"),
+  description: z.string().optional().describe("Description of the merge request"),
+  source_branch: z.string().describe("Source branch name"),
+  target_branch: z.string().describe("Target branch name"),
+  draft: z.boolean().optional().describe("Mark as draft/WIP"),
+  allow_collaboration: z.boolean().optional().describe("Allow commits from upstream members"),
 });
 
+// FIXED: Using merge instead of and for better JSON Schema generation
 export const CreateMergeRequestSchema = z.object({
-  project_id: z.string(),
-}).and(CreateMergeRequestOptionsSchema);
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  title: z.string().describe("Title of the merge request"),
+  description: z.string().optional().describe("Description of the merge request"),
+  source_branch: z.string().describe("Source branch name"),
+  target_branch: z.string().describe("Target branch name"),
+  draft: z.boolean().optional().describe("Mark as draft/WIP"),
+  allow_collaboration: z.boolean().optional().describe("Allow commits from upstream members"),
+});
 
 export const ForkRepositorySchema = z.object({
-  project_id: z.string(),
-  namespace: z.string().optional(),
+  project_id: z.string().describe("The ID or URL-encoded path of the project to fork"),
+  namespace: z.string().optional().describe("Namespace to fork into"),
 });
 
 export const CreateBranchOptionsSchema = z.object({
@@ -152,9 +165,9 @@ export const CreateBranchOptionsSchema = z.object({
 });
 
 export const CreateBranchSchema = z.object({
-  project_id: z.string(),
-  branch: z.string(),
-  ref: z.string().optional(),
+  project_id: z.string().describe("The ID or URL-encoded path of the project"),
+  branch: z.string().describe("Name of the new branch"),
+  ref: z.string().optional().describe("Branch name or commit SHA to create branch from"),
 });
 
 // Utility types
